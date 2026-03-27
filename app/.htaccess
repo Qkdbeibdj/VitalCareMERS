@@ -1,0 +1,9 @@
+# ============================================================
+#  app/.htaccess
+#  Blocks ALL direct browser access to the app/ directory.
+#  PHP files here are only loaded via require_once, never
+#  requested directly by the browser.
+# ============================================================
+
+Order deny,allow
+Deny from all

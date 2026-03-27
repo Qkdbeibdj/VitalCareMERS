@@ -1,0 +1,23 @@
+# ============================================================
+#  mers/.htaccess  —  Root-level security
+#  Redirects all web traffic to the public/ folder
+#  so that app/, assets/, database/, storage/ are never
+#  directly accessible via the browser.
+# ============================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If not already in public/, redirect there
+    RewriteCond %{REQUEST_URI} !^/mers/public/
+    RewriteRule ^(.*)$ /mers/public/$1 [L,R=301]
+</IfModule>
+
+# Block directory listing everywhere
+Options -Indexes
+
+# Deny direct access to sensitive file types
+<FilesMatch "\.(sql|log|env|ini|md|json|sh|bak)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

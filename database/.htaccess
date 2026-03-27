@@ -1,0 +1,7 @@
+# ============================================================
+#  database/.htaccess
+#  No one should ever browse or download the SQL file directly.
+# ============================================================
+
+Order deny,allow
+Deny from all

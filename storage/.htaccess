@@ -1,0 +1,20 @@
+# ============================================================
+#  storage/.htaccess
+#  Uploaded files (PDFs, images) can be served directly,
+#  but PHP execution is completely disabled here so no
+#  uploaded PHP script can ever be run.
+# ============================================================
+
+Options -Indexes -ExecCGI
+
+# Disable PHP execution in uploads
+<FilesMatch "\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Only allow safe static file types
+<FilesMatch "\.(pdf|jpg|jpeg|png|gif)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
